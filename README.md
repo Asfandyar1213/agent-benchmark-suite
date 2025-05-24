@@ -1,123 +1,142 @@
-<p align="center">
-  <picture>
-    <img src="docs/images/any-agent-logo-mark.png" width="20%" alt="Project logo"/>
-  </picture>
-</p>
+# Agent Performance Benchmarking Suite
 
 <div align="center">
 
-# any-agent
-
-[![Docs](https://github.com/mozilla-ai/any-agent/actions/workflows/docs.yaml/badge.svg)](https://github.com/mozilla-ai/any-agent/actions/workflows/docs.yaml/)
-[![Tests](https://github.com/mozilla-ai/any-agent/actions/workflows/tests.yaml/badge.svg)](https://github.com/mozilla-ai/any-agent/actions/workflows/tests.yaml/)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-
-A single interface to use and evaluate different agent frameworks.
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Python](https://img.shields.io/badge/python-3.11+-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 </div>
 
-## [Documentation](https://mozilla-ai.github.io/any-agent/)
+A comprehensive benchmarking suite for evaluating and comparing different agent frameworks using the any-agent library.
 
-- [Agents](https://mozilla-ai.github.io/any-agent/agents/)
-- [Tools](https://mozilla-ai.github.io/any-agent/tools/)
-- [Tracing](https://mozilla-ai.github.io/any-agent/tracing/)
-- [Serving](https://mozilla-ai.github.io/any-agent/serving/)
-- [Evaluation](https://mozilla-ai.github.io/any-agent/evaluation/)
+## 📋 Overview
 
+This project provides tools and methodologies to evaluate the performance, cost, and accuracy of various agent frameworks (OpenAI, LangChain, LlamaIndex, etc.) across standardized tasks. The suite generates quantitative results and visualizations to help users make informed decisions about which framework best suits their needs.
 
-## [Supported Frameworks](https://mozilla-ai.github.io/any-agent/)
+## ✨ Features
 
-[![Google ADK](https://img.shields.io/badge/Google%20ADK-4285F4?logo=google&logoColor=white)](https://github.com/google/adk-python) [![LangChain](https://img.shields.io/badge/LangChain-1e4545?logo=langchain&logoColor=white)](https://github.com/langchain-ai/langgraph) [![LlamaIndex](https://img.shields.io/badge/🦙%20LlamaIndex-fbcfe2)](https://github.com/run-llama/llama_index) [![OpenAI Agents](https://img.shields.io/badge/OpenAI%20Agents-black?logo=openai)](https://github.com/openai/openai-agents-python) [![Smolagents](https://img.shields.io/badge/Smolagents-ffcb3a?logo=huggingface&logoColor=white)](https://smolagents.org/) [![TinyAgents](https://img.shields.io/badge/TinyAgents-ffcb3a?logo=huggingface&logoColor=white)]([https://smolagents.org/](https://huggingface.co/blog/tiny-agents))  [Agno AI](https://docs.agno.com/introduction)
+- **Standardized Tasks**: Evaluate agents on a variety of tasks from simple Q&A to complex reasoning
+- **Comprehensive Metrics**: Measure performance across dimensions including:
+  - Accuracy and correctness
+  - Token usage and cost
+  - Execution time
+  - Tool usage patterns
+- **Multiple Frameworks**: Test across all frameworks supported by any-agent
+- **Visualization Tools**: Generate charts and reports comparing framework performance
 
-
-### Planned for Support (Contributions Welcome!)
-
-[Open Github tickets for new frameworks](https://github.com/mozilla-ai/any-agent/issues?q=is%3Aissue%20state%3Aopen%20label%3Aframeworks)
-
-## Requirements
-
-- Python 3.11 or newer
-
-## Quickstart
-
-Refer to [pyproject.toml](./pyproject.toml) for a list of the options available.
-Update your pip install command to include the frameworks that you plan on using (or use `all` to install all the currently supported):
+## 🚀 Installation
 
 ```bash
-pip install 'any-agent[all]'
+# Clone the repository
+git clone https://github.com/Asfandyar1213/agent-benchmark-suite.git
+cd agent-benchmark-suite
+
+# For Linux/Mac
+./install.sh
+
+# For Windows
+.\install.bat
 ```
 
-To define any agent system you will always use the same imports:
+## 📊 Usage
 
-```python
-from any_agent import AgentConfig, AnyAgent
-```
-For this example we use a model hosted by openai, but you may need to set the relevant API key for whichever provider being used.
-See [our Model docs](https://mozilla-ai.github.io/any-agent/frameworks/#models) for more information about using different models.
+### Command Line Interface
 
 ```bash
-export OPENAI_API_KEY="YOUR_KEY_HERE"  # or MISTRAL_API_KEY, etc
+# Run a benchmark across all frameworks
+benchmark run --task all --framework all
+
+# Run a specific task on specific frameworks
+benchmark run --task qa --framework openai,langchain
+
+# Generate visualizations from results
+benchmark visualize --results-file data/results/benchmark_results_20230525_123456.csv
+
+# List available tasks
+benchmark list-available-tasks
+
+# List available frameworks
+benchmark list-available-frameworks
 ```
 
-### Single agent
+### Programmatic Usage
 
 ```python
-from any_agent.tools import search_web, visit_webpage
+from benchmark_suite.config import BenchmarkConfig, FrameworkConfig
+from benchmark_suite.runner import BenchmarkRunner
+from any_agent import AgentFramework
 
-agent = AnyAgent.create(
-    "openai",  # See all options in https://mozilla-ai.github.io/any-agent/
-    AgentConfig(
-        model_id="gpt-4.1-nano",
-        instructions="Use the tools to find an answer",
-        tools=[search_web, visit_webpage]
-    )
+# Configure the benchmark
+config = BenchmarkConfig(
+    name="My Benchmark",
+    description="Comparing frameworks on QA tasks",
+    tasks=["qa_capitals"],
+    frameworks=[
+        FrameworkConfig(framework=AgentFramework.OPENAI, model_id="gpt-4-turbo"),
+        FrameworkConfig(framework=AgentFramework.LANGCHAIN, model_id="gpt-4-turbo"),
+    ],
 )
 
-agent_trace = agent.run("Which Agent Framework is the best??")
-print(agent_trace)
+# Run the benchmark
+runner = BenchmarkRunner(config)
+results = runner.run()
 ```
 
-### Multi-agent
+## 📝 Task Categories
 
-```python
-from any_agent.tools import search_web, visit_webpage
+1. **Question Answering**: Simple factual questions
+2. **Tool Usage**: Tasks requiring effective use of tools
+3. **Multi-step Reasoning**: Complex problems requiring multiple reasoning steps
+4. **Instruction Following**: Evaluating adherence to specific instructions
+5. **Multi-turn Dialogues**: Conversations requiring context maintenance
 
-agent = AnyAgent.create(
-    "openai", # See all options in https://mozilla-ai.github.io/any-agent/
-    AgentConfig(
-        model_id="gpt-4.1-mini",
-        instructions="You are the main agent. Use the other available agents to find an answer",
-    ),
-    managed_agents=[
-        AgentConfig(
-            name="search_web_agent",
-            description="An agent that can search the web",
-            model_id="gpt-4.1-nano",
-            tools=[search_web]
-        ),
-        AgentConfig(
-            name="visit_webpage_agent",
-            description="An agent that can visit webpages",
-            model_id="gpt-4.1-nano",
-            tools=[visit_webpage]
-        )
-    ]
-)
+## 📁 Project Structure
 
-agent_trace = agent.run("Which Agent Framework is the best??")
-print(agent_trace)
+```
+agent-benchmark-suite/
+├── data/
+│   ├── results/     # Benchmark results
+│   └── tasks/       # Task definitions
+├── examples/        # Example scripts
+├── src/
+│   └── benchmark_suite/
+│       ├── evaluators/    # Evaluation modules
+│       ├── tasks/         # Task definitions
+│       └── visualizers/   # Visualization tools
+└── tests/
+    ├── integration/  # Integration tests
+    └── unit/         # Unit tests
 ```
 
-## Contributions
+## ⚙️ Requirements
 
-The AI agent space is moving fast! If you see a new agentic framework that AnyAgent doesn't yet support, we would love for you to create a Github issue. We also welcome your support in development of additional features or functionality.
+- Python 3.11+
+- API keys for various LLM providers (OpenAI, etc.)
 
+## 🔄 Supported Frameworks
 
-## Running in Jupyter Notebook
+- OpenAI Agents
+- LangChain
+- LlamaIndex
+- Google ADK
+- Smolagents
+- TinyAgents
+- Agno AI
 
-If running in Jupyter Notebook you will need to add the following two lines before running AnyAgent, otherwise you may see the error `RuntimeError: This event loop is already running`. This is a known limitation of Jupyter Notebooks, see [Github Issue](https://github.com/jupyter/notebook/issues/3397#issuecomment-376803076)
+## 📈 Example Report
 
-```python
-import nest_asyncio
-nest_asyncio.apply()
-```
+The benchmarking suite generates comprehensive HTML reports with visualizations comparing frameworks across different metrics:
+
+- Accuracy comparison by task type
+- Cost comparison
+- Execution time comparison
+- Tool usage patterns
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details. 
