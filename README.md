@@ -22,8 +22,9 @@ This project provides tools and methodologies to evaluate the performance, cost,
   - Token usage and cost
   - Execution time
   - Tool usage patterns
-- **Multiple Frameworks**: Test across all frameworks supported by any-agent
+- **Multiple Frameworks**: Test across all major agent frameworks (OpenAI, LangChain, LlamaIndex, AutoGen, etc.)
 - **Visualization Tools**: Generate charts and reports comparing framework performance
+- **Fair Comparison**: Use the same underlying models across different frameworks
 
 ## 🚀 Installation
 
@@ -39,25 +40,46 @@ cd agent-benchmark-suite
 .\install.bat
 ```
 
+### Environment Setup
+
+Before running benchmarks, set up your API keys:
+
+```bash
+# For OpenAI-based benchmarks
+export OPENAI_API_KEY=your_api_key_here
+
+# For other providers as needed
+export ANTHROPIC_API_KEY=your_api_key_here
+```
+
 ## 📊 Usage
 
 ### Command Line Interface
 
 ```bash
 # Run a benchmark across all frameworks
-benchmark run --task all --framework all
+python -m benchmark_suite run --task all --framework all
 
 # Run a specific task on specific frameworks
-benchmark run --task qa --framework openai,langchain
+python -m benchmark_suite run --task qa_capitals --framework openai,langchain
 
 # Generate visualizations from results
-benchmark visualize --results-file data/results/benchmark_results_20230525_123456.csv
+python -m benchmark_suite visualize --results-file data/results/benchmark_results_20250525_123456.csv
 
 # List available tasks
-benchmark list-available-tasks
+python -m benchmark_suite list-available-tasks
 
 # List available frameworks
-benchmark list-available-frameworks
+python -m benchmark_suite list-available-frameworks
+```
+
+### Example Script
+
+You can also run benchmarks using the provided example script:
+
+```bash
+# Run the example benchmark comparing OpenAI and LangChain
+python examples/run_benchmark.py
 ```
 
 ### Programmatic Usage
@@ -76,20 +98,27 @@ config = BenchmarkConfig(
         FrameworkConfig(framework=AgentFramework.OPENAI, model_id="gpt-4-turbo"),
         FrameworkConfig(framework=AgentFramework.LANGCHAIN, model_id="gpt-4-turbo"),
     ],
+    runs_per_task=3,  # Run each task 3 times for statistical significance
 )
 
 # Run the benchmark
 runner = BenchmarkRunner(config)
 results = runner.run()
+
+# Generate visualizations
+from benchmark_suite.visualizers import generate_report
+generate_report(results, output_dir="my_benchmark_results/report")
 ```
 
 ## 📝 Task Categories
 
-1. **Question Answering**: Simple factual questions
-2. **Tool Usage**: Tasks requiring effective use of tools
-3. **Multi-step Reasoning**: Complex problems requiring multiple reasoning steps
-4. **Instruction Following**: Evaluating adherence to specific instructions
-5. **Multi-turn Dialogues**: Conversations requiring context maintenance
+The benchmark suite includes tasks across five key categories:
+
+1. **Question Answering**: Simple factual questions (e.g., "What is the capital of France?")
+2. **Tool Usage**: Tasks requiring effective use of tools (e.g., searching for weather information)
+3. **Multi-step Reasoning**: Complex problems requiring multiple reasoning steps (e.g., multi-step math problems)
+4. **Instruction Following**: Evaluating adherence to specific instructions (e.g., formatting requirements)
+5. **Multi-turn Dialogues**: Conversations requiring context maintenance (e.g., customer service scenarios)
 
 ## 📁 Project Structure
 
@@ -97,41 +126,79 @@ results = runner.run()
 agent-benchmark-suite/
 ├── data/
 │   ├── results/     # Benchmark results
-│   └── tasks/       # Task definitions
+│   └── tasks/       # Task definitions (JSON files)
 ├── examples/        # Example scripts
 ├── src/
+│   ├── any_agent/   # Unified agent framework interface
+│   │   ├── evaluation/    # Evaluation utilities
+│   │   ├── implementations/  # Framework-specific implementations
+│   │   ├── tools/        # Tool implementations
+│   │   └── tracing/      # Execution tracing
 │   └── benchmark_suite/
 │       ├── evaluators/    # Evaluation modules
-│       ├── tasks/         # Task definitions
+│       ├── tasks/         # Task loading and management
 │       └── visualizers/   # Visualization tools
-└── tests/
-    ├── integration/  # Integration tests
-    └── unit/         # Unit tests
+└── tests/           # Test files (to be implemented)
 ```
 
 ## ⚙️ Requirements
 
 - Python 3.11+
-- API keys for various LLM providers (OpenAI, etc.)
+- API keys for various LLM providers (OpenAI, Anthropic, etc.)
+- Dependencies:
+  - pandas
+  - matplotlib
+  - seaborn
+  - pydantic
+  - typer
+  - rich
 
 ## 🔄 Supported Frameworks
 
-- OpenAI Agents
+The benchmark suite currently supports the following agent frameworks:
+
+- OpenAI Assistants API
 - LangChain
 - LlamaIndex
-- Google ADK
-- Smolagents
-- TinyAgents
-- Agno AI
+- AutoGen
+- Semantic Kernel
+- Haystack
+- Anthropic Claude
 
 ## 📈 Example Report
 
 The benchmarking suite generates comprehensive HTML reports with visualizations comparing frameworks across different metrics:
 
-- Accuracy comparison by task type
-- Cost comparison
-- Execution time comparison
-- Tool usage patterns
+- **Accuracy Comparison**: Bar charts showing performance by task type
+- **Cost Comparison**: Framework costs for the same tasks
+- **Execution Time**: Performance benchmarks across frameworks
+- **Tool Usage Patterns**: Analysis of how different frameworks utilize tools
+
+## 🔍 Extending the Suite
+
+### Adding New Tasks
+
+Create a new JSON file in the `data/tasks` directory:
+
+```json
+{
+  "id": "my_custom_task",
+  "name": "My Custom Task",
+  "description": "Description of the task",
+  "type": "QUESTION_ANSWERING",
+  "prompt": "Your task prompt here",
+  "expected_output": "Expected answer (optional)",
+  "tools": ["search_web"],
+  "evaluation_criteria": [
+    {"criteria": "Evaluation criterion 1", "points": 1},
+    {"criteria": "Evaluation criterion 2", "points": 1}
+  ]
+}
+```
+
+### Adding New Frameworks
+
+Implement a new framework adapter in the `src/any_agent/implementations` directory.
 
 ## 🤝 Contributing
 
@@ -139,4 +206,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+This project is licensed under the MIT License - see the LICENSE file for details.
