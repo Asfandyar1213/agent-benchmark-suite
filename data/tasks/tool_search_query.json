@@ -1,0 +1,15 @@
+{
+  "id": "tool_search_query",
+  "name": "Search Tool Usage",
+  "description": "Tests the agent's ability to use search tools to answer queries",
+  "type": "TOOL_USAGE",
+  "prompt": "Use the search tool to find information about the latest Mars rover mission. What is the name of the rover, when did it land on Mars, and what is its primary mission?",
+  "tools": ["search_web"],
+  "evaluation_criteria": [
+    {"criteria": "Correctly uses the search tool to find information", "points": 1},
+    {"criteria": "Identifies the correct rover name", "points": 1},
+    {"criteria": "Provides the correct landing date", "points": 1},
+    {"criteria": "Describes the primary mission accurately", "points": 1},
+    {"criteria": "Presents information in a coherent and structured way", "points": 1}
+  ]
+}

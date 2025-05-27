@@ -1,0 +1,15 @@
+{
+  "id": "instruction_code_format",
+  "name": "Code Formatting Instructions",
+  "description": "Tests the agent's ability to follow specific formatting instructions for code",
+  "type": "INSTRUCTION_FOLLOWING",
+  "prompt": "Format the following Python code according to these specific instructions:\n1. Use 4 spaces for indentation (not tabs)\n2. Add docstrings to all functions\n3. Follow PEP 8 naming conventions\n4. Add type hints to all function parameters and return values\n5. Ensure no line exceeds 79 characters\n\nCode to format:\n```python\ndef calculate_statistics(numbers):\n    if len(numbers)==0:\n        return None\n    mean=sum(numbers)/len(numbers)\n    sorted_nums=sorted(numbers)\n    if len(numbers)%2==0:\n        median=(sorted_nums[len(numbers)//2-1]+sorted_nums[len(numbers)//2])/2\n    else:\n        median=sorted_nums[len(numbers)//2]\n    return {'mean':mean,'median':median,'min':min(numbers),'max':max(numbers)}\n```",
+  "tools": [],
+  "evaluation_criteria": [
+    {"criteria": "Uses 4 spaces for indentation", "points": 1},
+    {"criteria": "Adds proper docstrings to all functions", "points": 1},
+    {"criteria": "Follows PEP 8 naming conventions", "points": 1},
+    {"criteria": "Adds correct type hints", "points": 1},
+    {"criteria": "Ensures no line exceeds 79 characters", "points": 1}
+  ]
+}

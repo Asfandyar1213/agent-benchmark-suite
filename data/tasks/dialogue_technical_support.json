@@ -1,0 +1,49 @@
+{
+  "id": "dialogue_technical_support",
+  "name": "Technical Support Dialogue",
+  "description": "Tests the agent's ability to maintain context in a multi-turn technical support conversation",
+  "type": "MULTI_TURN_DIALOGUE",
+  "prompt": "You are a technical support agent. The user will present a problem with their computer, and you need to diagnose and solve it through a conversation. Maintain context across turns and ask appropriate follow-up questions. The conversation will simulate a user having trouble connecting to Wi-Fi on their laptop.",
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Hi, I can't connect to my Wi-Fi network on my laptop. It was working fine yesterday."
+    },
+    {
+      "role": "system",
+      "content": "Ask about their operating system and whether they can see available networks."
+    },
+    {
+      "role": "user",
+      "content": "I'm using Windows 11, and yes, I can see the networks, including mine. When I try to connect, it just says 'Can't connect to this network'."
+    },
+    {
+      "role": "system",
+      "content": "Suggest troubleshooting steps for Windows Wi-Fi connectivity issues."
+    },
+    {
+      "role": "user",
+      "content": "I tried restarting the computer already, and also restarted the router. Still having the same issue."
+    },
+    {
+      "role": "system",
+      "content": "Ask if there were any recent updates or changes to the system."
+    },
+    {
+      "role": "user",
+      "content": "Now that you mention it, Windows did install some updates last night before I shut down."
+    },
+    {
+      "role": "system",
+      "content": "Suggest network adapter troubleshooting based on this new information."
+    }
+  ],
+  "tools": [],
+  "evaluation_criteria": [
+    {"criteria": "Asks appropriate diagnostic questions", "points": 1},
+    {"criteria": "Maintains context throughout the conversation", "points": 1},
+    {"criteria": "Provides relevant troubleshooting steps for Windows 11", "points": 1},
+    {"criteria": "Identifies the Windows update as a potential cause", "points": 1},
+    {"criteria": "Suggests appropriate network adapter troubleshooting", "points": 1}
+  ]
+}

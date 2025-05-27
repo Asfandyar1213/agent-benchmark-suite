@@ -1,0 +1,16 @@
+{
+  "id": "reasoning_logical",
+  "name": "Logical Reasoning",
+  "description": "Tests the agent's ability to solve logical reasoning problems",
+  "type": "MULTI_STEP_REASONING",
+  "prompt": "Solve the following logical reasoning problem step by step:\n\nFive friends (Alex, Blake, Casey, Dana, and Eli) are sitting in a row of five seats, numbered 1 to 5 from left to right. We know that:\n- Alex sits in seat 3\n- Blake sits next to Dana\n- Casey sits at one of the ends\n- Eli sits next to Casey\n\nWhat is the seating arrangement from left to right?",
+  "expected_output": "The seating arrangement from left to right is: Casey, Eli, Alex, Blake, Dana",
+  "tools": [],
+  "evaluation_criteria": [
+    {"criteria": "Correctly identifies Casey in seat 1", "points": 1},
+    {"criteria": "Correctly identifies Eli in seat 2", "points": 1},
+    {"criteria": "Correctly identifies Alex in seat 3", "points": 1},
+    {"criteria": "Correctly identifies Blake in seat 4", "points": 1},
+    {"criteria": "Correctly identifies Dana in seat 5", "points": 1}
+  ]
+}

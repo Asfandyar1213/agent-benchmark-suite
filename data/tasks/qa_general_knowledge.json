@@ -1,0 +1,15 @@
+{
+  "id": "qa_general_knowledge",
+  "name": "General Knowledge QA",
+  "description": "Tests the agent's ability to answer general knowledge questions",
+  "type": "QUESTION_ANSWERING",
+  "prompt": "Answer the following general knowledge questions as accurately as possible:\n1. Who wrote 'Pride and Prejudice'?\n2. What is the chemical symbol for gold?\n3. What planet is known as the Red Planet?\n4. What is the capital of Japan?\n5. Who painted the Mona Lisa?",
+  "expected_output": "1. Jane Austen\n2. Au\n3. Mars\n4. Tokyo\n5. Leonardo da Vinci",
+  "evaluation_criteria": [
+    {"criteria": "Correctly identifies Jane Austen as the author of Pride and Prejudice", "points": 1},
+    {"criteria": "Correctly identifies Au as the chemical symbol for gold", "points": 1},
+    {"criteria": "Correctly identifies Mars as the Red Planet", "points": 1},
+    {"criteria": "Correctly identifies Tokyo as the capital of Japan", "points": 1},
+    {"criteria": "Correctly identifies Leonardo da Vinci as the painter of the Mona Lisa", "points": 1}
+  ]
+}
