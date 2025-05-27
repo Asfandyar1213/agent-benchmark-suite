@@ -12,6 +12,7 @@ from benchmark_suite.config import BenchmarkConfig, FrameworkConfig
 from benchmark_suite.runner import BenchmarkRunner
 from benchmark_suite.tasks import create_default_tasks, list_tasks
 from benchmark_suite.visualizers import generate_report
+from benchmark_suite.visualizers.html_report import HTMLReportGenerator
 
 app = typer.Typer(help="Agent Framework Benchmarking Suite")
 console = Console()
@@ -104,9 +105,7 @@ def run(
 
 @app.command()
 def visualize(
-    results_file: Path = typer.Argument(
-        ..., help="Path to benchmark results CSV file"
-    ),
+    results_file: Path = typer.Argument(..., help="Path to benchmark results CSV file"),
     output_dir: Path = typer.Option(
         Path("data/results/report"), "--output-dir", "-o", help="Directory to save visualizations"
     ),
@@ -127,6 +126,67 @@ def visualize(
     console.print("[bold blue]Generating visualizations...[/bold blue]")
     generate_report(df, output_dir)
     console.print(f"[bold green]Report generated at {output_dir / 'report.html'}[/bold green]")
+
+
+@app.command()
+def generate_html_report(
+    results_file: Path = typer.Argument(..., help="Path to results CSV file"),
+    config_file: Path = typer.Option(None, "--config", "-c", help="Path to benchmark configuration JSON file"),
+    output_dir: Path = typer.Option("html_report", "--output-dir", "-o", help="Directory to save HTML report")
+) -> None:
+    """Generate an enhanced HTML report from benchmark results."""
+    console = Console()
+    
+    # Check if the results file exists
+    if not results_file.exists():
+        console.print(f"[bold red]Error:[/bold red] Results file {results_file} does not exist.")
+        raise typer.Exit(code=1)
+    
+    # Check if the config file exists (if provided)
+    config = None
+    if config_file:
+        if not config_file.exists():
+            console.print(f"[bold red]Error:[/bold red] Config file {config_file} does not exist.")
+            raise typer.Exit(code=1)
+        
+        # Load config from JSON
+        try:
+            with open(config_file, "r") as f:
+                config_data = json.load(f)
+                
+                # Convert frameworks to enum
+                frameworks = []
+                for fw in config_data.get("frameworks", []):
+                    framework = AgentFramework.from_string(fw["framework"])
+                    frameworks.append(FrameworkConfig(
+                        framework=framework,
+                        model_id=fw.get("model_id", "")
+                    ))
+                
+                config = BenchmarkConfig(
+                    name=config_data.get("name", "Benchmark"),
+                    description=config_data.get("description", ""),
+                    tasks=config_data.get("tasks", []),
+                    frameworks=frameworks,
+                    runs_per_task=config_data.get("runs_per_task", 1)
+                )
+        except Exception as e:
+            console.print(f"[bold red]Error:[/bold red] Failed to load config file: {str(e)}")
+            raise typer.Exit(code=1)
+    
+    # Load results from CSV
+    try:
+        # Read CSV as DataFrame
+        df = pd.read_csv(results_file)
+        
+        # Generate HTML report
+        report_generator = HTMLReportGenerator(df, config, output_dir)
+        report_path = report_generator.generate()
+        
+        console.print(f"[bold green]Success:[/bold green] HTML report generated at {report_path}")
+    except Exception as e:
+        console.print(f"[bold red]Error:[/bold red] Failed to generate HTML report: {str(e)}")
+        raise typer.Exit(code=1)
 
 
 @app.command()
