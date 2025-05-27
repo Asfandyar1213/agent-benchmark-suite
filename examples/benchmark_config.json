@@ -1,0 +1,48 @@
+{
+  "name": "Complete Framework Comparison",
+  "description": "Comprehensive benchmark comparing all frameworks across all task types",
+  "tasks": [
+    "qa_capitals",
+    "qa_general_knowledge",
+    "reasoning_math",
+    "reasoning_logical",
+    "tool_weather",
+    "tool_search_query",
+    "instruction_format",
+    "instruction_code_format",
+    "dialogue_customer",
+    "dialogue_technical_support"
+  ],
+  "frameworks": [
+    {
+      "framework": "OPENAI",
+      "model_id": "gpt-4-turbo"
+    },
+    {
+      "framework": "LANGCHAIN",
+      "model_id": "gpt-4-turbo"
+    },
+    {
+      "framework": "LLAMAINDEX",
+      "model_id": "gpt-4-turbo"
+    },
+    {
+      "framework": "AUTOGEN",
+      "model_id": "gpt-4-turbo"
+    },
+    {
+      "framework": "SEMANTIC_KERNEL",
+      "model_id": "gpt-4-turbo"
+    },
+    {
+      "framework": "HAYSTACK",
+      "model_id": "gpt-4-turbo"
+    },
+    {
+      "framework": "ANTHROPIC",
+      "model_id": "claude-3-opus-20240229"
+    }
+  ],
+  "runs_per_task": 3,
+  "output_dir": "data/results/complete_comparison"
+}

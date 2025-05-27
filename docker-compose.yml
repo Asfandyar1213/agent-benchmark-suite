@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  benchmark-suite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./api_keys:/app/api_keys
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    ports:
+      - "8501:8501"  # For potential Streamlit dashboard in the future
+    command: >
+      sh -c "python -m benchmark_suite list-available-tasks && 
+             python -m benchmark_suite list-available-frameworks && 
+             echo 'Benchmark suite is ready. Use docker exec to run benchmarks.'"
