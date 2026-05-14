@@ -1,0 +1,3 @@
+## 2026-05-14 - Improve Semantic HTML in Generated Reports
+**Learning:** Generated HTML reports from backend systems often omit essential semantic landmarks (like `<main>` and `<footer>`) and table header scopes (`scope="col"`). Even internal or generated analytics dashboards need semantic HTML, as screen reader users also consume data reports.
+**Action:** When working on reporting or data visualization templates, explicitly check for correct table semantics (`scope` on `th` tags) and page landmarks (`<main>`, `<header>`, `<footer>`).
